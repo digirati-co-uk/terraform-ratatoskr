@@ -8,6 +8,8 @@ resource "aws_lambda_function" "ratatoskr_file" {
 
   role = aws_iam_role.ratatoskr_exec_role.arn
 
+  tags = var.tags
+
   environment {
     variables = {
       SLACK_API_TOKEN                = var.slack_api_token
@@ -29,6 +31,8 @@ resource "aws_lambda_function" "ratatoskr_s3" {
   s3_key        = var.source_s3_key
 
   role = aws_iam_role.ratatoskr_exec_role.arn
+
+  tags = var.tags
 
   environment {
     variables = {
